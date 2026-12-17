@@ -13,6 +13,9 @@ variables:
     description: The catalog to use
   schema:
     description: The schema to use
+  warehouse_id:
+    description: The SQL warehouse used by alerts
+    default: 14171f5b60877701
 
 targets:
   dev:
