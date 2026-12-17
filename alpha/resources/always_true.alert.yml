@@ -1,0 +1,27 @@
+# An alert whose condition is always true (SELECT 1 = 1).
+# It is evaluated by the alert task in sample_job; its own schedule is paused.
+
+resources:
+  alerts:
+    always_true_alert:
+      display_name: 'Always true alert'
+      query_text: 'SELECT 1 AS value'
+      warehouse_id: ${var.warehouse_id}
+
+      evaluation:
+        comparison_operator: 'EQUAL'
+        source:
+          name: 'value'
+          display: 'value'
+        threshold:
+          value:
+            double_value: 1
+        notification:
+          notify_on_ok: false
+          subscriptions:
+            - user_email: '${workspace.current_user.userName}'
+
+      schedule:
+        pause_status: 'PAUSED'
+        quartz_cron_schedule: '0 0 9 * * ?'
+        timezone_id: 'UTC'

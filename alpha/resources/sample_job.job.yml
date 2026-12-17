@@ -25,6 +25,14 @@ resources:
         - task_key: refresh_pipeline
           pipeline_task:
             pipeline_id: ${resources.pipelines.alpha_etl.id}
+        - task_key: always_true_alert
+          depends_on:
+            - task_key: refresh_pipeline
+          alert_task:
+            alert_id: ${resources.alerts.always_true_alert.id}
+            warehouse_id: ${var.warehouse_id}
+            subscribers:
+              - user_name: ${workspace.current_user.userName}
 
       environments:
         - environment_key: default
